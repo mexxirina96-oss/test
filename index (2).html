@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ты просишь — или добиваешься?</title>
+<meta name="description" content="Десять вопросов о том, как ты просишь о простом. Прямая просьба, намёки, добиваюсь, тишина.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ты просишь — или добиваешься?">
+<meta property="og:description" content="Десять вопросов о том, как ты просишь о простом.">
+<meta property="og:image" content="https://mexxirina96-oss.github.io/test/og-test.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --paper:#FBF6F0;
+    --ink:#332820;
+    --muted:#96877A;
+    --line:#C9B9AA;
+    --accent:#C04D38;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);}
+  body{
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:19px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:56px 28px 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .label{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:56px;
+  }
+  .ring{
+    position:absolute;
+    top:-120px; right:-160px;
+    width:380px; height:380px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.15;
+    font-weight:400;
+    margin:0 0 26px;
+    letter-spacing:-.01em;
+  }
+  .lead{
+    color:var(--muted);
+    font-size:19px;
+    margin-bottom:34px;
+  }
+  .rule{
+    width:64px; height:2px; background:var(--accent);
+    border:0; margin:34px 0;
+  }
+  button{
+    font-family:inherit;
+    font-size:19px;
+    cursor:pointer;
+    background:none;
+    border:0;
+    color:inherit;
+    text-align:left;
+    padding:0;
+  }
+  .start{
+    border:1px solid var(--ink);
+    padding:14px 34px;
+    font-size:18px;
+    transition:background .15s,color .15s;
+  }
+  .start:hover{background:var(--ink);color:var(--paper);}
+  .counter{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:22px;
+  }
+  .q{
+    font-size:30px;
+    line-height:1.3;
+    font-weight:400;
+    margin:0 0 34px;
+  }
+  .opt{
+    display:block;
+    width:100%;
+    border-top:1px solid var(--line);
+    padding:20px 0;
+    font-size:19px;
+    line-height:1.45;
+    transition:padding-left .15s,color .15s;
+  }
+  .opt:last-child{border-bottom:1px solid var(--line);}
+  .opt:hover{padding-left:14px;color:var(--accent);}
+  .hidden{display:none;}
+  .type{
+    font-size:52px;
+    line-height:1.05;
+    margin:0 0 8px;
+    letter-spacing:-.02em;
+  }
+  .sub{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:38px;
+  }
+  .res p{margin:0 0 20px;}
+  .do{
+    border-left:2px solid var(--accent);
+    padding:6px 0 6px 22px;
+    margin:34px 0;
+  }
+  .do b{
+    font-weight:400;display:block;font-size:15px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin-bottom:8px;
+  }
+  .phrase{
+    margin:52px 0 8px;
+    padding-top:34px;
+    border-top:1px solid var(--line);
+  }
+  .phrase b{
+    font-weight:400;display:block;font-size:15px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    margin-bottom:18px;
+  }
+  .phrase .text{
+    font-size:30px;
+    line-height:1.32;
+    letter-spacing:-.01em;
+  }
+  .copy{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1px solid var(--line);
+    padding-bottom:3px;
+    margin-top:24px;
+    display:inline-block;
+  }
+  .copy:hover{color:var(--accent);border-color:var(--accent);}
+  .bars{margin:44px 0 10px;}
+  .bar{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:16px;}
+  .bar .name{width:190px;color:var(--muted);}
+  .bar .track{flex:1;height:3px;background:var(--line);position:relative;}
+  .bar .fill{position:absolute;left:0;top:0;height:3px;background:var(--accent);}
+  .bar .pc{width:48px;text-align:right;font-size:14px;color:var(--muted);}
+  .again{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:3px;
+    margin-top:48px;display:inline-block;
+  }
+  .again:hover{color:var(--accent);border-color:var(--accent);}
+  .foot{
+    margin-top:56px;font-size:14px;color:var(--muted);line-height:1.5;
+  }
+  @media (max-width:520px){
+    .wrap{padding:40px 20px 72px;}
+    h1{font-size:34px;}
+    .q{font-size:24px;}
+    .type{font-size:38px;}
+    .phrase .text{font-size:24px;}
+    .bar .name{width:120px;font-size:14px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">Ирина Мехх · рядом</div>
+
+  <div id="screen-start">
+    <div class="ring"></div>
+    <h1>Ты просишь —<br>или добиваешься?</h1>
+    <p class="lead">Десять вопросов о том, как ты просишь о простом. И что остаётся от просьбы, когда она не находит места.</p>
+    <hr class="rule">
+    <button class="start" onclick="start()">Начать</button>
+  </div>
+
+  <div id="screen-quiz" class="hidden">
+    <div class="counter" id="counter"></div>
+    <h2 class="q" id="question"></h2>
+    <div id="options"></div>
+  </div>
+
+  <div id="screen-result" class="hidden res">
+    <div class="sub">Результат</div>
+    <h2 class="type" id="type-name"></h2>
+    <div class="sub" id="type-sub"></div>
+    <div id="type-body"></div>
+    <div class="do">
+      <b>Что можно сделать</b>
+      <div id="type-do"></div>
+    </div>
+    <div class="phrase">
+      <b>Скажи это вслух</b>
+      <div class="text" id="type-line"></div>
+      <button class="copy" onclick="copyLine()" id="copy-btn">Скопировать фразу</button>
+    </div>
+    <div class="bars" id="bars"></div>
+    <button class="again" onclick="restart()">Пройти заново</button>
+  </div>
+
+  <p class="foot" id="footnote">Это авторский тест — не психологическая диагностика и не диагноз. Он про то, узнаёшь ли ты себя в описании.</p>
+</div>
+
+<script>
+var Q = [
+  {q:"Когда тебе чего-то хочется от близкого человека, ты обычно…",
+   o:[["Говорю прямо, один раз, своими словами","A"],
+      ["Говорю так, чтобы он сам догадался","B"],
+      ["Говорю — и потом слежу, сделал ли","C"],
+      ["Не говорю: зачем, если придётся объяснять","D"]]},
+
+  {q:"Ты попросила. Прошла неделя. Ничего не изменилось. Ты…",
+   o:[["Спокойно спрашиваю, что помешало","A"],
+      ["Ещё намекаю. Мягче","B"],
+      ["Делаю сама — и молча злюсь","C"],
+      ["Перестаю хотеть","D"]]},
+
+  {q:"Самое неприятное в просьбе — это…",
+   o:[["Ничего особенного. Я прошу спокойно","A"],
+      ["Объяснять, почему это важно","B"],
+      ["Что после просьбы всё равно надо проверять","C"],
+      ["Что тебя услышат — и не сделают","D"]]},
+
+  {q:"Ты ловишь себя на том, что…",
+   o:[["Говорю прямо — но не каждый раз решаюсь","A"],
+      ["Подбираю слова, момент, настроение","B"],
+      ["Составляю план: напомнить, уточнить, не обидеться","C"],
+      ["Уже ничего не прошу","D"]]},
+
+  {q:"Он сделал то, о чём ты просила. С третьего раза. Ты чувствуешь…",
+   o:[["Радость","A"],
+      ["Облегчение: наконец","B"],
+      ["Раздражение: я же говорила","C"],
+      ["Пустоту. Уже не хочется","D"]]},
+
+  {q:"Худший для тебя вариант — это…",
+   o:[["Попросить и получить отказ","A"],
+      ["Попросить и показаться капризной","B"],
+      ["Попросить — и всё равно делать самой","C"],
+      ["Попросить и понять, что тебя не слышат","D"]]},
+
+  {q:"Как ты понимаешь, что пора остановиться?",
+   o:[["Сказала один раз — и дальше смотрю","A"],
+      ["Когда уже неловко повторять","B"],
+      ["Когда сделала сама","C"],
+      ["Когда перестала хотеть","D"]]},
+
+  {q:"Если тебе не дают того, что нужно, ты…",
+   o:[["Говорю об этом прямо","A"],
+      ["Терплю и надеюсь","B"],
+      ["Добиваюсь","C"],
+      ["Закрываюсь","D"]]},
+
+  {q:"Ты сама себе покупаешь цветы?",
+   o:[["Да, спокойно","A"],
+      ["Иногда — но с чувством, что так не должно быть","B"],
+      ["Нет. Это не считается","C"],
+      ["Нет, и уже не хочется","D"]]},
+
+  {q:"Что бы ты выбрала?",
+   o:[["Сказать один раз — и смотреть, что будет","A"],
+      ["Сказать мягко, чтобы не обидеть","B"],
+      ["Сказать — и проследить, чтобы было сделано","C"],
+      ["Ничего не говорить","D"]]}
+];
+
+var TYPES = {
+  A: {
+    name:"Прямая просьба",
+    sub:"Ты говоришь — и не превращаешь это в проверку",
+    body:[
+      "Ты умеешь сказать о желании прямо. Не намёком, не заходом сбоку, не после трёх дней внутренней подготовки.",
+      "И, что важнее, ты не превращаешь просьбу в экзамен. Сказала — и дальше смотришь, что происходит. Без контрольных звонков и напоминаний.",
+      "Это не про терпение и не про гордость. Это про то, что просьба для тебя — ещё контакт, а не работа."
+    ],
+    do:"Не начинать объяснять больше, чем нужно. Ты уже сказала. Ответ будет виден сам.",
+    line:"Мне важно, чтобы ты иногда сам вспоминал про меня. Не по просьбе. Просто так."
+  },
+  B: {
+    name:"Намёки",
+    sub:"Ты просишь — но так, чтобы тебя нельзя было обвинить в давлении",
+    body:[
+      "Ты говоришь. Но говоришь так, чтобы не выглядеть капризной, не испортить вечер, не сделать из цветов экзамен.",
+      "Сказать мягко. Сказать вовремя. Сказать не в плохой момент. И чем дольше ты стараешься попросить правильно, тем меньше радости остаётся в самой просьбе.",
+      "В какой-то момент букет, если он всё-таки появляется, уже не радует. Потому что ты не получила цветы. Ты их добилась."
+    ],
+    do:"Один раз сказать прямо, без подготовки. Без «если тебе не сложно» и без «ну, может быть».",
+    line:"Я не капризная. Мне просто важно, чтобы ты сам заметил."
+  },
+  C: {
+    name:"Добиваешься",
+    sub:"Ты не просишь — ты ведёшь проект",
+    body:[
+      "Напомнить. Уточнить. Объяснить смысл. Снять напряжение. Не обидеться. Снова напомнить. Сделать вид, что всё нормально.",
+      "Одна просьба — это контакт. Вторая — уточнение. Третья ещё может быть попыткой договориться. Десятая — это уже попытка поселить себя в человеке, который не освобождает для тебя комнату.",
+      "Ты устаёшь не от просьб. Ты устаёшь быть менеджером собственной радости."
+    ],
+    do:"Перестать. Ты имеешь полное право не делать эту работу. Сказала один раз — и дальше смотреть, а не добиваться.",
+    line:"Я устала быть менеджером собственной радости."
+  },
+  D: {
+    name:"Тишина",
+    sub:"Ты перестала просить — потому что устала объяснять",
+    body:[
+      "Ты не просишь. Не потому что не хочешь, а потому что уже знаешь, чем это кончается: ты объяснишь, тебя услышат, и ничего не изменится.",
+      "Самое тихое место в отношениях — это когда желание перестаёт быть желанием и становится тем, о чём не говорят.",
+      "Но за этой тишиной стоит очень простое: «мне важно, чтобы для меня было место». Это не каприз и не претензия."
+    ],
+    do:"Начать не с просьбы, а с честного вопроса себе: есть ли здесь место для меня. И если да — сказать один раз. Если нет — это тоже ответ.",
+    line:"Я перестала просить не потому, что перестала хотеть. А потому что устала объяснять."
+  }
+};
+
+var i = 0, score = {A:0,B:0,C:0,D:0}, currentLine = "";
+
+function start(){
+  show("screen-quiz");
+  render();
+}
+
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    document.getElementById(s).className = (s===id) ? "" : "hidden";
+  });
+}
+
+function render(){
+  var q = Q[i];
+  document.getElementById("counter").textContent = "Вопрос " + (i+1) + " из " + Q.length;
+  document.getElementById("question").textContent = q.q;
+  var box = document.getElementById("options");
+  box.innerHTML = "";
+  q.o.forEach(function(opt){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = opt[0];
+    b.onclick = function(){ pick(opt[1]); };
+    box.appendChild(b);
+  });
+}
+
+function pick(key){
+  score[key]++;
+  i++;
+  if (i < Q.length) { render(); } else { result(); }
+}
+
+function result(){
+  show("screen-result");
+  var best = "A";
+  Object.keys(score).forEach(function(k){ if (score[k] > score[best]) best = k; });
+  var t = TYPES[best];
+  document.getElementById("type-name").textContent = t.name;
+  document.getElementById("type-sub").textContent = t.sub;
+
+  var body = document.getElementById("type-body");
+  body.innerHTML = "";
+  t.body.forEach(function(p){
+    var el = document.createElement("p");
+    el.textContent = p;
+    body.appendChild(el);
+  });
+
+  document.getElementById("type-do").textContent = t.do;
+  document.getElementById("type-line").textContent = t.line;
+  currentLine = t.line;
+  document.getElementById("copy-btn").textContent = "Скопировать фразу";
+
+  var total = Q.length;
+  var bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  ["A","B","C","D"].forEach(function(k){
+    var pc = Math.round(score[k]/total*100);
+    var row = document.createElement("div");
+    row.className = "bar";
+    row.innerHTML = '<span class="name">' + TYPES[k].name + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + pc + '%"></span></span>' +
+      '<span class="pc">' + pc + '%</span>';
+    bars.appendChild(row);
+  });
+  window.scrollTo(0,0);
+}
+
+function copyLine(){
+  var btn = document.getElementById("copy-btn");
+  function ok(){ btn.textContent = "Скопировано"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentLine).then(ok, fallback);
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = currentLine;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); ok(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function restart(){
+  i = 0; score = {A:0,B:0,C:0,D:0};
+  show("screen-start");
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
